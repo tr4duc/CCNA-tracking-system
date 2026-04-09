@@ -24,6 +24,11 @@ if (IS_PROD) {
 app.use(
     cors({
         origin: (origin, callback) => {
+            if (CORS_ORIGINS.includes('*')) {
+                callback(null, true);
+                return;
+            }
+
             if (!origin) {
                 callback(null, true);
                 return;
